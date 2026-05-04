@@ -1,0 +1,141 @@
+{
+  "schema_version": "1.0",
+  "narrative_id": "narrative-ai-computing-2026-04-17-001",
+  "observed_at": "2026-04-17T09:32:00+08:00",
+  "source": {
+    "type": "news",
+    "ref_id": "tencent-news:hot:2026-04-17:1",
+    "title": "AI服务器需求继续走强，多家厂商扩产",
+    "url": "https://example.com/tencent/ai-computing-001",
+    "publisher": "腾讯新闻",
+    "published_at": "2026-04-17T08:50:00+08:00",
+    "credibility": 0.74
+  },
+  "summary": "AI服务器需求继续走强后，带宽升级与封装瓶颈开始把利润向高速光模块和HBM封装材料传导。",
+  "topic_entities": [
+    {
+      "name": "AI算力",
+      "entity_type": "market_theme",
+      "aliases": [
+        "AI服务器",
+        "AIDC"
+      ]
+    },
+    {
+      "name": "高速光模块",
+      "entity_type": "product",
+      "aliases": [
+        "光通信模块",
+        "800G光模块"
+      ]
+    },
+    {
+      "name": "HBM/先进封装材料",
+      "entity_type": "material",
+      "aliases": [
+        "HBM封装材料",
+        "先进封装"
+      ]
+    }
+  ],
+  "causal_chain": [
+    {
+      "from_entity": "AI服务器需求",
+      "relation": "demand_pull",
+      "to_entity": "高速光模块",
+      "impact": "volume_up",
+      "direction": "positive",
+      "note": "服务器集群带宽升级直接推升光模块需求。"
+    },
+    {
+      "from_entity": "高速互联升级",
+      "relation": "technology_upgrade",
+      "to_entity": "HBM/先进封装材料",
+      "impact": "margin_up",
+      "direction": "positive",
+      "note": "更高带宽与先进封装材料的稀缺性形成议价空间。"
+    }
+  ],
+  "hypothesis": {
+    "why_now": "算力集群建设处在景气扩散期，订单兑现已经从整机扩展到核心器件与封装材料。",
+    "stage": "pricing",
+    "mechanism": "下游服务器扩产会优先抬升互联和封装瓶颈环节的量价与毛利率。",
+    "value_capture": "利润更可能沉淀在高速光模块与HBM/先进封装材料，而非低毛利整机环节。",
+    "invalidation": [
+      "服务器扩产节奏明显放缓且新增订单连续两周低于预期",
+      "光模块价格开始下行且交期明显缩短",
+      "先进封装材料的替代供给快速放量"
+    ],
+    "time_horizon": "1-2w",
+    "candidate_chains": [
+      {
+        "chain_id": "ai_computing",
+        "chain_name": "AI算力",
+        "confidence": 0.86,
+        "key_node_roles": [
+          "bottleneck",
+          "material"
+        ],
+        "node_hint": "高速光模块 / HBM/先进封装材料",
+        "node_industry_codes": [
+          "BK0737",
+          "BK1032"
+        ],
+        "key_stock_codes": [
+          "300308",
+          "300502",
+          "002409",
+          "688300"
+        ],
+        "library_source": "official",
+        "reason": "整机扩产更像表层受益，真正具备阶段性议价权的是互联与封装瓶颈环节。"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "ai-ev-001",
+      "claim": "AI服务器扩产正在持续推升高速互联需求。",
+      "relation_type": "demand",
+      "polarity": "support",
+      "strength": 0.82,
+      "source_ref": "tencent-news:hot:2026-04-17:1",
+      "freshness_hours": 1,
+      "quoted_fragment": "多家厂商扩产，光模块和服务器再被提及"
+    },
+    {
+      "evidence_id": "ai-ev-002",
+      "claim": "带宽升级会让高速光模块成为先受益节点。",
+      "relation_type": "capacity",
+      "polarity": "support",
+      "strength": 0.77,
+      "source_ref": "board-note:2026-04-17:morning:3"
+    },
+    {
+      "evidence_id": "ai-ev-003",
+      "claim": "利润不会主要留在整机环节。",
+      "relation_type": "valuation",
+      "polarity": "support",
+      "strength": 0.64,
+      "source_ref": "chain-library:ai_computing"
+    }
+  ],
+  "validation": {
+    "required_data_types": [
+      "ths_concept_list",
+      "company_gross_margin",
+      "capacity_utilization"
+    ],
+    "confirm_criteria": [
+      "高速光模块和先进封装材料在同花顺概念映射中持续位于主叙事核心节点",
+      "候选公司毛利率或订单兑现优于整机环节",
+      "相关节点在 review 或 close_review 阶段仍保有正向量价表现"
+    ],
+    "disconfirm_criteria": [
+      "整机环节跑赢瓶颈环节且持续两次 review 以上",
+      "核心节点出现明显订单证伪或价格松动",
+      "所需 BK 映射和股票代码无法稳定落地"
+    ]
+  },
+  "raw_text": "AI服务器需求继续走强，多家厂商扩产，光模块和服务器再被提及。"
+}

@@ -1,0 +1,455 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://wyckoff-quant.local/schemas/chain-narrative-packet.schema.json",
+  "title": "Chain Narrative Packet",
+  "description": "Structured narrative input for ChainAnalystAgent.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "narrative_id",
+    "observed_at",
+    "source",
+    "summary",
+    "topic_entities",
+    "causal_chain",
+    "hypothesis",
+    "evidence",
+    "validation"
+  ],
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "narrative_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "observed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "source": {
+      "$ref": "#/$defs/source"
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1
+    },
+    "topic_entities": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/topicEntity"
+      }
+    },
+    "causal_chain": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/causalLink"
+      }
+    },
+    "hypothesis": {
+      "$ref": "#/$defs/hypothesis"
+    },
+    "evidence": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/evidenceItem"
+      }
+    },
+    "validation": {
+      "$ref": "#/$defs/validation"
+    },
+    "raw_text": {
+      "type": "string"
+    },
+    "revision": {
+      "$ref": "#/$defs/revision"
+    }
+  },
+  "$defs": {
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type"
+      ],
+      "properties": {
+        "type": {
+          "type": "string",
+          "enum": [
+            "news",
+            "announcement",
+            "research",
+            "board",
+            "chat",
+            "manual"
+          ]
+        },
+        "ref_id": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "publisher": {
+          "type": "string"
+        },
+        "published_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "credibility": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      }
+    },
+    "topicEntity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "entity_type"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "entity_type": {
+          "type": "string",
+          "enum": [
+            "industry",
+            "product",
+            "material",
+            "equipment",
+            "technology",
+            "company",
+            "policy",
+            "market_theme"
+          ]
+        },
+        "ticker": {
+          "type": "string"
+        },
+        "aliases": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "causalLink": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "from_entity",
+        "relation",
+        "to_entity",
+        "impact"
+      ],
+      "properties": {
+        "from_entity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation": {
+          "type": "string",
+          "enum": [
+            "demand_pull",
+            "supply_constraint",
+            "capacity_constraint",
+            "policy_push",
+            "price_transmission",
+            "substitution",
+            "technology_upgrade",
+            "order_acceleration",
+            "inventory_rebuild"
+          ]
+        },
+        "to_entity": {
+          "type": "string",
+          "minLength": 1
+        },
+        "impact": {
+          "type": "string",
+          "enum": [
+            "volume_up",
+            "price_up",
+            "margin_up",
+            "lead_time_up",
+            "capex_up",
+            "valuation_up",
+            "risk_up",
+            "risk_down"
+          ]
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "positive",
+            "negative",
+            "mixed"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "hypothesis": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "why_now",
+        "stage",
+        "mechanism",
+        "value_capture",
+        "invalidation",
+        "time_horizon",
+        "candidate_chains"
+      ],
+      "properties": {
+        "why_now": {
+          "type": "string",
+          "minLength": 1
+        },
+        "stage": {
+          "type": "string",
+          "enum": [
+            "catalyst",
+            "diffusion",
+            "pricing",
+            "capacity",
+            "exhaustion",
+            "reversal"
+          ]
+        },
+        "mechanism": {
+          "type": "string",
+          "minLength": 1
+        },
+        "value_capture": {
+          "type": "string",
+          "minLength": 1
+        },
+        "invalidation": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "time_horizon": {
+          "type": "string",
+          "enum": [
+            "intraday",
+            "1-3d",
+            "1-2w",
+            "1-3m"
+          ]
+        },
+        "candidate_chains": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/candidateChain"
+          }
+        }
+      }
+    },
+    "candidateChain": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "chain_name",
+        "confidence",
+        "key_node_roles",
+        "reason"
+      ],
+      "properties": {
+        "chain_id": {
+          "type": "string"
+        },
+        "chain_name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confidence": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "key_node_roles": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "enum": [
+              "upstream",
+              "midstream",
+              "downstream",
+              "bottleneck",
+              "equipment",
+              "material"
+            ]
+          }
+        },
+        "node_hint": {
+          "type": "string"
+        },
+        "node_industry_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "key_stock_codes": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "library_source": {
+          "type": "string",
+          "enum": [
+            "official",
+            "candidate",
+            "inferred"
+          ]
+        },
+        "reason": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "evidenceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "evidence_id",
+        "claim",
+        "relation_type",
+        "polarity",
+        "strength",
+        "source_ref"
+      ],
+      "properties": {
+        "evidence_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim": {
+          "type": "string",
+          "minLength": 1
+        },
+        "relation_type": {
+          "type": "string",
+          "enum": [
+            "supply",
+            "demand",
+            "price",
+            "policy",
+            "capacity",
+            "order",
+            "notice",
+            "valuation"
+          ]
+        },
+        "polarity": {
+          "type": "string",
+          "enum": [
+            "support",
+            "oppose"
+          ]
+        },
+        "strength": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "source_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "freshness_hours": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "quoted_fragment": {
+          "type": "string"
+        }
+      }
+    },
+    "validation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "required_data_types",
+        "confirm_criteria",
+        "disconfirm_criteria"
+      ],
+      "properties": {
+        "required_data_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "confirm_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "disconfirm_criteria": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "revision": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "version",
+        "edited_at"
+      ],
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "edited_at": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "editor": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

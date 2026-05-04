@@ -1,0 +1,22 @@
+#!/bin/sh
+
+set -eu
+
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)"
+
+if [ "${ALLOW_MAIN_COMMIT:-0}" = "1" ]; then
+  exit 0
+fi
+
+case "$branch" in
+  main|master)
+    echo "[git-guard] Refusing to commit directly on $branch."
+    echo "[git-guard] Create a task branch first, for example:"
+    echo "  git switch -c codex/short-task-name"
+    echo "[git-guard] If you really need to commit on $branch once, run:"
+    echo "  ALLOW_MAIN_COMMIT=1 git commit ..."
+    exit 1
+    ;;
+esac
+
+exit 0

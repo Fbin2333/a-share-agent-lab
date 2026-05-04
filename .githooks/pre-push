@@ -1,0 +1,21 @@
+#!/bin/sh
+
+set -eu
+
+branch="$(git rev-parse --abbrev-ref HEAD 2>/dev/null || echo unknown)"
+
+if [ "${ALLOW_MAIN_PUSH:-0}" = "1" ]; then
+  exit 0
+fi
+
+case "$branch" in
+  main|master)
+    echo "[git-guard] Refusing to push directly from $branch."
+    echo "[git-guard] Push from a task branch first, then merge back after validation."
+    echo "[git-guard] If you really need to push on $branch once, run:"
+    echo "  ALLOW_MAIN_PUSH=1 git push ..."
+    exit 1
+    ;;
+esac
+
+exit 0

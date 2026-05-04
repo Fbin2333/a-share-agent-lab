@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+: "${WYCKOFF_WEB_REMOTE_HOST:?Set WYCKOFF_WEB_REMOTE_HOST, for example 203.0.113.10}"
+
+REMOTE_USER="${WYCKOFF_WEB_REMOTE_USER:-root}"
+LOCAL_HOST="${WYCKOFF_WEB_LOCAL_HOST:-127.0.0.1}"
+LOCAL_PORT="${WYCKOFF_WEB_LOCAL_PORT:-8765}"
+REMOTE_BIND="${WYCKOFF_WEB_REMOTE_BIND:-127.0.0.1}"
+REMOTE_PORT="${WYCKOFF_WEB_REMOTE_PORT:-18765}"
+
+exec ssh \
+  -N \
+  -o ExitOnForwardFailure=yes \
+  -o ServerAliveInterval=30 \
+  -o ServerAliveCountMax=3 \
+  -R "${REMOTE_BIND}:${REMOTE_PORT}:${LOCAL_HOST}:${LOCAL_PORT}" \
+  "${REMOTE_USER}@${WYCKOFF_WEB_REMOTE_HOST}"

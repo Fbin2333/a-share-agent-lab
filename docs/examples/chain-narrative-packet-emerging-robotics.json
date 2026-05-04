@@ -1,0 +1,132 @@
+{
+  "schema_version": "1.0",
+  "narrative_id": "narrative-emerging-robotics-2026-04-17-001",
+  "observed_at": "2026-04-17T10:05:00+08:00",
+  "source": {
+    "type": "news",
+    "ref_id": "tencent-news:search:robotics:2026-04-17:2",
+    "title": "人形机器人量产预期升温，关键执行器交付紧张",
+    "url": "https://example.com/tencent/robotics-001",
+    "publisher": "腾讯新闻",
+    "published_at": "2026-04-17T09:20:00+08:00",
+    "credibility": 0.68
+  },
+  "summary": "人形机器人量产预期升温后，谐波减速器和空心杯电机可能比整机更早形成交付与议价权瓶颈。",
+  "topic_entities": [
+    {
+      "name": "人形机器人",
+      "entity_type": "market_theme",
+      "aliases": [
+        "具身智能",
+        "机器人整机"
+      ]
+    },
+    {
+      "name": "谐波减速器",
+      "entity_type": "product"
+    },
+    {
+      "name": "空心杯电机",
+      "entity_type": "product"
+    },
+    {
+      "name": "执行器",
+      "entity_type": "equipment"
+    }
+  ],
+  "causal_chain": [
+    {
+      "from_entity": "人形机器人量产预期",
+      "relation": "demand_pull",
+      "to_entity": "执行器",
+      "impact": "volume_up",
+      "direction": "positive",
+      "note": "整机爬坡先传导到关键执行器备货。"
+    },
+    {
+      "from_entity": "执行器零部件交付紧张",
+      "relation": "capacity_constraint",
+      "to_entity": "谐波减速器/空心杯电机",
+      "impact": "lead_time_up",
+      "direction": "positive",
+      "note": "若扩产速度跟不上，利润会先向瓶颈零部件集中。"
+    }
+  ],
+  "hypothesis": {
+    "why_now": "主题热度已从整机故事扩散到核心部件交付节奏，市场开始关心谁会卡住量产。",
+    "stage": "diffusion",
+    "mechanism": "量产预期提升会优先抬升执行器环节的交付压力，供给收缩快于整机需求兑现。",
+    "value_capture": "若交期和供给集中度继续收紧，利润可能先沉淀在谐波减速器和空心杯电机，而不是整机品牌。",
+    "invalidation": [
+      "执行器交期未拉长且新增供应快速释放",
+      "整机厂利润改善明显快于关键部件厂",
+      "主题热度只停留在概念炒作，缺少订单或产能兑现"
+    ],
+    "time_horizon": "1-3m",
+    "candidate_chains": [
+      {
+        "chain_name": "人形机器人执行器",
+        "confidence": 0.71,
+        "key_node_roles": [
+          "bottleneck",
+          "equipment"
+        ],
+        "node_hint": "谐波减速器 / 空心杯电机",
+        "node_industry_codes": [
+          "BK0695"
+        ],
+        "key_stock_codes": [
+          "688017",
+          "300024"
+        ],
+        "library_source": "inferred",
+        "reason": "当前更像候选新链，先观察执行器是否持续成为主叙事中的量产瓶颈。"
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "evidence_id": "robotics-ev-001",
+      "claim": "主题关注点开始从整机扩散到执行器交付。",
+      "relation_type": "demand",
+      "polarity": "support",
+      "strength": 0.73,
+      "source_ref": "tencent-news:search:robotics:2026-04-17:2"
+    },
+    {
+      "evidence_id": "robotics-ev-002",
+      "claim": "执行器部件存在潜在供给约束。",
+      "relation_type": "capacity",
+      "polarity": "support",
+      "strength": 0.62,
+      "source_ref": "board-note:2026-04-17:robotics:1"
+    },
+    {
+      "evidence_id": "robotics-ev-003",
+      "claim": "这条链还缺足够硬的订单和毛利率验证。",
+      "relation_type": "notice",
+      "polarity": "oppose",
+      "strength": 0.48,
+      "source_ref": "manual-review:2026-04-17"
+    }
+  ],
+  "validation": {
+    "required_data_types": [
+      "ths_code_lookup",
+      "ths_industry_stock_list",
+      "company_gross_margin",
+      "supplier_customer_concentration"
+    ],
+    "confirm_criteria": [
+      "至少 3 条相关资讯且来自至少 2 个不同 source",
+      "执行器相关标的在 shadow 阶段至少 3 次形成可执行候选",
+      "能够映射到稳定的 BK 节点或可复用股票池"
+    ],
+    "disconfirm_criteria": [
+      "连续两周没有新增证据证明执行器是瓶颈",
+      "候选公司毛利率和供给集中度均无法支撑议价权假设",
+      "shadow 观察期内胜率和兑现度明显低于正式主链样本"
+    ]
+  },
+  "raw_text": "人形机器人量产预期升温，谐波减速器和空心杯电机交付紧张的讨论开始增多。"
+}
